@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 (2026-11-29)
+
+- Team Finance: both lockers now say why their records are not read. They list locks by id and by lock
+  owner, never by token, so a pair's locks cannot be found without reading every lock.
+- Team Finance upgradeable locker (`0x0C89...`): the report names `recoverAssets(address,address)`, with
+  which the locker's owner can move every lock of one wallet to a new recipient. Checked in the verified
+  implementation source and with `eth_call` (succeeds from the owner, reverts from the lock owner).
+- Both Team Finance rows re-checked on chain on 2026-11-29; the implementation's Sourcify link is added.
+
 ## 0.2.0 (2026-11-23)
 
 - DxSale lock records for the two `DxLock_LP_5b5e` lockers (`0x8655...`, `0x5b5e...`), `abi: "dxsale-lp"`.

@@ -129,8 +129,8 @@ custody-only.
 | DxSale | legacy locker (commented out in DefiLlama) | `0x81E0eF68e103Ee65002d3Cf766240eD1c070334d` | custody only | `0x89dcc2f3` | [Rekt](https://rekt.news/dxsale-rekt), [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/dxsale/config.js) |
 | DxSale | legacy locker (commented out in DefiLlama) | `0x2D045410f002A95EFcEE67759A92518fA3FcE677` | custody only | `0x17123b18` | [Rekt](https://rekt.news/dxsale-rekt), [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/dxsale/config.js) |
 | UNCX Network | UniswapV2Locker (PancakeSwap V2) | `0xC765bddB93b0D1c1A88282BA0fa6B2d00E3e0c83` | uncx-v2 (confirmed) | `0x23157a45` | [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/unicrypt/config.js), [Sourcify](https://sourcify.dev/server/v2/contract/56/0xC765bddB93b0D1c1A88282BA0fa6B2d00E3e0c83) |
-| Team Finance | AdminUpgradeabilityProxy (implementation: LockToken) | `0x0C89C0407775dd89b12918B9c0aa42Bf96518820` | custody only | `0x17404120` | [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/team-finance/config.js), [Sourcify](https://sourcify.dev/server/v2/contract/56/0x0C89C0407775dd89b12918B9c0aa42Bf96518820) |
-| Team Finance | lockToken | `0x7536592bb74b5d62eB82e8b93b17eed4eed9A85c` | custody only | `0x6d2f98f6` | [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/team-finance/config.js), [Sourcify](https://sourcify.dev/server/v2/contract/56/0x7536592bb74b5d62eB82e8b93b17eed4eed9A85c) |
+| Team Finance | AdminUpgradeabilityProxy (implementation: LockToken) | `0x0C89C0407775dd89b12918B9c0aa42Bf96518820` | custody only: no per-token index; owner can reassign locks (see below) | `0x17404120` | [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/team-finance/config.js), [Sourcify](https://sourcify.dev/server/v2/contract/56/0x0C89C0407775dd89b12918B9c0aa42Bf96518820) |
+| Team Finance | lockToken | `0x7536592bb74b5d62eB82e8b93b17eed4eed9A85c` | custody only: no per-token index | `0x6d2f98f6` | [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/team-finance/config.js), [Sourcify](https://sourcify.dev/server/v2/contract/56/0x7536592bb74b5d62eB82e8b93b17eed4eed9A85c) |
 | DeepLock | v1 | `0x10dD7FD1Bf3753235068ea757f2018dFef94B257` | custody only | `0x58bf40a1` | [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/deeplock/index.js), [Sourcify](https://sourcify.dev/server/v2/contract/56/0x10dD7FD1Bf3753235068ea757f2018dFef94B257) |
 | DeepLock | v2 | `0x3f4D6bf08CB7A003488Ef082102C2e6418a4551e` | custody only | `0x91735a24` | [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/deeplock/index.js), [Sourcify](https://sourcify.dev/server/v2/contract/56/0x3f4D6bf08CB7A003488Ef082102C2e6418a4551e) |
 | GoPlus | Locker V2 | `0xF17A08A7d41F53B24AD07Eb322CBBdA2ebdeC04b` | custody only | `0x7de6a4d6` | [DefiLlama](https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/goplus-locker-v2/index.js), [Sourcify](https://sourcify.dev/server/v2/contract/56/0xF17A08A7d41F53B24AD07Eb322CBBdA2ebdeC04b) |
@@ -221,8 +221,16 @@ DxSale locks were compared on 2026-11-22, between 21:10 and 21:25 UTC, with each
   the unlock date and leaves the lock open, so a lock owner can withdraw early and more than once. Its
   records are not read, and none of its LP counts as time-locked. The two DxSale rows from Rekt have no
   verified source and stay custody-only.
+- **Team Finance keeps no list of locks per token.** Both lockers index locks by id and by lock owner
+  only (14,920 and 9,597 locks on 2026-11-29), so a pair's locks cannot be found without reading every
+  lock. Both stay custody-only, and the report says why.
+- **Team Finance owner reassignment.** In the verified source of the upgradeable locker's implementation
+  (`0x6Dd27F2b...`, `contracts/LockToken.sol`), the locker's owner can move every lock of one wallet to a
+  new recipient with `recoverAssets(address,address)`. It does not open a lock early; the LP goes to that
+  recipient at the unlock date. On 2026-11-29 an `eth_call` of it succeeded from the owner (a Safe,
+  2 of 4) and reverted from the lock owner. The older `lockToken` has no such function.
 - **Records only for PinkLock02, UNCX V2 and the two newer DxSale lockers.** Team Finance, DeepLock,
-  GoPlus and the PinkLock proxy get custody and admin facts only. Their records are not parsed yet.
+  GoPlus and the PinkLock proxy get custody and admin facts only.
 - **Records are capped at 200 per locker and pair**, then reported as not verified.
 - **The code hash pins exact deployed code.** A redeployed locker at a new address is not in the registry
   until someone adds it. A proxy row pins only the proxy.
@@ -236,8 +244,8 @@ DxSale locks were compared on 2026-11-22, between 21:10 and 21:25 UTC, with each
 ## Roadmap
 
 - Weekly: add one or two lockers to `lockers.json` from GoPlus's list of BSC lockers, each confirmed
-  against verified source. Order: Team Finance records, Mudra, DeepLock, gempad. Each gets a record
-  parser where the ABI allows.
+  against verified source. Order: DeepLock, then Mudra and gempad once a primary-source address
+  exists. Each gets a record parser where the ABI allows.
 - An incident log: registry rows gain dated `incidents` entries when a locker is exploited or changes
   owner.
 - PancakeSwap V3 position (NFT) lockers, then Uniswap V4 positions.

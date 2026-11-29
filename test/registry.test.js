@@ -29,6 +29,13 @@ test("the DxSale reader covers only the two DxLock_LP_5b5e lockers; the older lo
   assert.match(old.records_note, /before the unlock date/);
 });
 
+test("both Team Finance lockers say why their records are not read; the upgradeable one names recoverAssets", () => {
+  const tf = rows.filter((r) => r.project === "Team Finance");
+  assert.equal(tf.length, 2);
+  for (const r of tf) assert.match(r.records_note, /not by token/);
+  assert.match(tf.find((r) => r.address === "0x0C89C0407775dd89b12918B9c0aa42Bf96518820").records_note, /recoverAssets\(address,address\)/);
+});
+
 test("the PinkLock02 row keeps the pinned runtime hash", () => {
   const pink = rows.find((r) => r.abi === "pinklock-v2");
   assert.equal(pink.code_hash, "0x88172df766517edffa7d598d05205119ce584cf79509cfa6c7db228921dfb82f");

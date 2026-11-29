@@ -153,13 +153,15 @@
     "code_hash": "0x17404120e429d743f170be02a42dd5018a3d340863ef7c7bf41db1baab1a1cd7",
     "abi": null,
     "abi_confirmed": false,
+    "records_note": "this locker lists locks by id (14,920 on 2026-11-29) and by lock owner, not by token, so a pair's locks cannot be found without reading them all. In the implementation's verified source (contracts/LockToken.sol), the locker's owner can move every lock of one wallet to a new recipient with recoverAssets(address,address). That does not open a lock early, but the LP goes to that recipient at the unlock date",
     "sources": [
       "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/team-finance/config.js",
-      "https://sourcify.dev/server/v2/contract/56/0x0C89C0407775dd89b12918B9c0aa42Bf96518820"
+      "https://sourcify.dev/server/v2/contract/56/0x0C89C0407775dd89b12918B9c0aa42Bf96518820",
+      "https://sourcify.dev/server/v2/contract/56/0x6Dd27F2b82F78dD8A802A9228F340518280359f1"
     ],
-    "checked": "2026-11-18",
+    "checked": "2026-11-29",
     "incidents": [],
-    "notes": "EIP-1967 proxy. The code hash pins the proxy only, not its implementation. Custody only."
+    "notes": "EIP-1967 proxy. The code hash pins the proxy only, not its implementation (0x6Dd27F2b82F78dD8A802A9228F340518280359f1 on 2026-11-29, a Sourcify exact match). recoverAssets was called with eth_call on 2026-11-29: from the owner it succeeds, from the lock owner it reverts. Custody only."
   },
   {
     "address": "0x7536592bb74b5d62eB82e8b93b17eed4eed9A85c",
@@ -168,11 +170,12 @@
     "code_hash": "0x6d2f98f6c8fd2ee517669e76b72eb2fa7cb1243a0fa1a127f13674941d5379d6",
     "abi": null,
     "abi_confirmed": false,
+    "records_note": "this locker lists locks by id (9,597 on 2026-11-29) and by lock owner, not by token, so a pair's locks cannot be found without reading them all. Its verified source (lockToken.sol) gives the locker's owner no function over locks",
     "sources": [
       "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/team-finance/config.js",
       "https://sourcify.dev/server/v2/contract/56/0x7536592bb74b5d62eB82e8b93b17eed4eed9A85c"
     ],
-    "checked": "2026-11-18",
+    "checked": "2026-11-29",
     "incidents": [],
     "notes": "Custody only."
   },
