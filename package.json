@@ -1,6 +1,6 @@
 {
   "name": "bsc-lp-lock-checker",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Check who holds a BSC token's PancakeSwap V2 liquidity (burned, time-locked, in a locker) and the locker's own admin facts: owner type, proxy slots, privileged functions.",
   "type": "module",
   "bin": {
@@ -33,7 +33,7 @@
   "homepage": "https://chaink9.com",
   "license": "MIT",
   "dependencies": {
-    "viem": "2.57.7"
+    "viem": "2.58.13"
   },
   "repository": {
     "type": "git",

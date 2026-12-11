@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (2026-12-12)
+
+- viem 2.58.13 (pulls ws 8.23 or newer, for GHSA-37g9-w4hg-h9qr). `npm audit` is clean. No change in
+  what the tool reads or reports.
+
 ## 0.2.1 (2026-11-29)
 
 - Team Finance: both lockers now say why their records are not read. They list locks by id and by lock
